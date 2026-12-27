@@ -3,6 +3,7 @@ const session=require('express-session');
 const MongoStoreModule=require('connect-mongo');
 const MongoStore=MongoStoreModule.default||MongoStoreModule.MongoStore||MongoStoreModule;
 const path=require('node:path');
+const fs=require('node:fs');
 const {verifyPassword,fixedWindowLimiter}=require('./security');
 const {openStore}=require('./storage');
 const {observations}=require('./public/simulation');
@@ -18,7 +19,9 @@ app.use((req,res,next)=>{
 });
 const send=(res,file)=>res.sendFile(path.join(__dirname,file));
 for(const asset of ['simulation.js','dashboard.js','login.js','dashboard.css'])app.get('/assets/'+asset,(req,res)=>send(res,'public/'+asset));
-app.get('/demo',(req,res)=>send(res,'dashboard.html'));
+// The public-only service must not advertise an unavailable operator login.
+const publicDashboard=demoOnly?fs.readFileSync(path.join(__dirname,'dashboard.html'),'utf8').replace('<body>','<body data-demo-only>'):null;
+app.get('/demo',(req,res)=>demoOnly?res.type('html').send(publicDashboard):send(res,'dashboard.html'));
 if(demoOnly){
  app.get(['/','/index.html'],(req,res)=>res.redirect('/demo'));
  app.use((req,res)=>res.status(404).json({error:'Demo mode has no private API'}));

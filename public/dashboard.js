@@ -91,7 +91,7 @@ $('export').addEventListener('click',()=>{
  const url=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')+'\n'],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='calmsense-simulated-readings.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 (async()=>{
- $('mode').textContent=demo?'Browser demo':'Private operator';$('reset').hidden=!demo;$('logout').hidden=demo;$('loginLink').hidden=!demo;
+ $('mode').textContent=demo?'Browser demo':'Private operator';$('reset').hidden=!demo;$('logout').hidden=demo;$('loginLink').hidden=!demo||document.body.hasAttribute('data-demo-only');
  try{
   data=demo?sim.fixture():await api('readings');sequence=demo?18:(data.historyCount||0);
   // Never start sampling until the operator explicitly requests it.

@@ -6,6 +6,8 @@ An educational IoT signal monitor that generates heart rate, galvanic skin respo
 
 ## Try the demo (no account, database or credentials)
 
+**Hosted public simulation:** [Open CalmSense](https://lakshya-calmsense.onrender.com/demo). The Render free-tier service runs the same project dashboard with `HOST=0.0.0.0 npm run demo`, using `npm ci` and Node 24. It exposes no private operator API or reading store and may take time to wake from inactivity.
+
 Requires Node.js 24 or newer.
 
 ```sh
