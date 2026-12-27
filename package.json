@@ -1,0 +1,21 @@
+{
+  "name": "calmsense-iot-lab",
+  "version": "2.0.0",
+  "description": "Educational IoT sensor simulation",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node server.js --demo",
+    "test": "node --test security.test.js simulation.test.js storage.test.js local.integration.test.js",
+    "test:mongo": "node --test mongo.integration.test.js"
+  },
+  "dependencies": {
+    "connect-mongo": "^6.0.0",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "mongodb": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
